@@ -1,0 +1,6 @@
+1. Crear repositorio GitHub privado (las bases contienen nombres de clientes; comprobar autorización antes de publicar).
+2. Subir app.py, requirements.txt y los tres Excel originales. No subir claves API.
+3. En https://share.streamlit.io/ iniciar sesión, pulsar Create app, seleccionar repositorio, rama main y app.py. Deploy.
+4. Configurar acceso público a la aplicación si está autorizado, sin hacer público el repositorio. Comprobar el enlace en ventana incógnita.
+5. Validar sin filtros: 45900 transacciones, 1000 clientes, ventas 1357881.66, utilidad 813713.76, margen 59.93%, ticket 29.58.
+6. Probar filtros, volver a cargar el Excel de ventas y comprobar las cifras. Probar Gemini con una clave propia y revisar críticamente su salida; no mostrar la clave en el vídeo.
