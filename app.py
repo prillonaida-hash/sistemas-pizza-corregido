@@ -48,7 +48,9 @@ with b:
     st.caption('Asistente generativo opcional. Sin clave se muestran reglas descriptivas, no IA generativa.')
     branch=summary('Sucursal'); prod=summary('Referencia'); seg=summary('Segmento')
     st.write(f"Líder en ventas: {branch.iloc[0].Sucursal}. Revisar {branch.iloc[-1].Sucursal}. Mayor utilidad de producto: {prod.loc[prod.Utilidad.idxmax(),'Referencia']}. Segmento líder: {seg.iloc[0].Segmento}.")
-    key=st.text_input('Clave API Gemini (no se guarda)',type='password'); question=st.text_area('Pregunta','Propón cinco decisiones comerciales justificadas, con riesgos y KPI de seguimiento.')
+    key=st.secrets.get("GEMINI_API_KEY", "")
+    st.caption("Asistente IA integrado mediante Gemini 3.5 Flash Lite.")
+    question=st.text_area('Pregunta','Propón cinco decisiones comerciales justificadas, con riesgos y KPI de seguimiento.', max_chars=1500)
     if st.button('Generar recomendaciones'):
         if not key: st.warning('Introduce una clave Gemini para activar la IA generativa.')
         else:
