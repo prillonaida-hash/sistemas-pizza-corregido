@@ -56,6 +56,6 @@ with b:
                 from google import genai
                 client=genai.Client(api_key=key)
                 context='\n'.join(summary(k).to_string(index=False) for k in ['Sucursal','Segmento','Categoria','Referencia'])
-                result=client.models.generate_content(model='gemini-3.8-flash',contents=f'Usa exclusivamente estos agregados filtrados. No inventes cifras. Distingue hipótesis de hechos. Ventas {s}; utilidad {u}; transacciones {n}.\n{context}\nPregunta: {question}')
+                result=client.models.generate_content(model='gemini-3.5-flash-lite',contents=f'Usa exclusivamente estos agregados filtrados. No inventes cifras. Distingue hipótesis de hechos. Ventas {s}; utilidad {u}; transacciones {n}.\n{context}\nPregunta: {question}')
                 st.write(result.text)
             except Exception as e: st.error(f'No se pudo consultar Gemini: {e}')
