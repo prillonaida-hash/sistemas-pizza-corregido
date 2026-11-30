@@ -56,12 +56,24 @@ def summary(key):
     a['Ticket']=a.Ventas/a.Transacciones
     return a.sort_values('Ventas',ascending=False)
 
-chart_counter = 0 
+
+chart_counter = 0
+
 def chart(fig):
-    fig.update_layout(template='plotly_white',legend_title_text='',margin=dict(l=20,r=20,t=55,b=30))
-  global chart_counter
+    global chart_counter
     chart_counter += 1
-    st.plotly_chart(fig,use_container_width=True,key=f"chart_{chart_counter}")
+    fig.update_layout(
+        template='plotly_white',
+        legend_title_text='',
+        margin=dict(l=20, r=20, t=40, b=20)
+    )
+    st.plotly_chart(
+        fig,
+        use_container_width=True,
+        key=f"chart_{chart_counter}"
+    )
+
+
 
 def breakdown(k, title):
     t=summary(k)
